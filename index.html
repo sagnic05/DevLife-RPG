@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLife RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="notification-container"></div>
+
+    <header id="dashboard">
+        <div class="logo-area">
+            <h2>DevLife <span>RPG</span></h2>
+        </div>
+        <div class="stats-container">
+            <div class="stat-badge"><span>Level:</span> <span id="ui-level" class="stat-val">1</span></div>
+            <div class="stat-badge"><span>XP:</span> <span id="ui-xp" class="stat-val">0</span></div>
+            <div class="stat-badge"><span>🪙</span> <span id="ui-coins" class="stat-val">0</span></div>
+            <div class="stat-badge hp-badge"><span>❤️</span> <span id="ui-hp" class="stat-val">100</span></div>
+        </div>
+    </header>
+
+    <main id="game-world">
+        
+        <section id="location-Village" class="location active">
+            <div class="glass-panel">
+                <h1>Welcome to the Village!</h1>
+                <p>Your journey begins here, Beginner Coder.</p>
+                
+                <div class="map-panel">
+                    <h3>World Map</h3>
+                    <div class="button-grid">
+                        <button class="nav-btn btn-html" onclick="travelTo('HTML Kingdom')">Travel to HTML Kingdom ➔</button>
+                        <button class="nav-btn btn-css" onclick="travelTo('CSS Forest')">Travel to CSS Forest ➔</button>
+                        <button class="nav-btn btn-js" onclick="travelTo('JavaScript City')">Travel to JavaScript City ➔</button>
+                        <button class="nav-btn btn-shop" onclick="travelTo('Shop')">Travel to Item Shop 🛒</button>
+                        <button class="nav-btn btn-profile" onclick="openProfile()">View Player Profile 👤</button>
+                    </div>
+                </div>
+                
+                <button class="action-btn" onclick="trainLogic()" style="margin-top: 30px;">Train Logic (+50 XP)</button>
+            </div>
+        </section>
+
+        <section id="location-HTML Kingdom" class="location">
+            <div class="glass-panel">
+                <h1 class="zone-title html-title">🌱 HTML Kingdom</h1>
+                <p>The land of structure and semantic tags.</p>
+                
+                <div class="level-panel">
+                    <button class="challenge-btn" onclick="startChallenge('headings')">Challenge 1: The Headings</button>
+                    <button class="challenge-btn" onclick="startChallenge('images')">Challenge 2: The Image</button>
+                    <button class="boss-btn" onclick="startChallenge('boss1')">⚔️ BOSS: The Broken Document</button>
+                </div>
+                <button class="return-btn" onclick="travelTo('Village')">⬅ Return to Village</button>
+            </div>
+        </section>
+
+        <section id="location-CSS Forest" class="location">
+            <div class="glass-panel">
+                <h1 class="zone-title css-title">🎨 CSS Forest</h1>
+                <p>A magical woodland of colors, grids, and layouts.</p>
+                
+                <div class="level-panel">
+                    <button class="boss-btn" onclick="startChallenge('boss2')">⚔️ BOSS: The Chaos Designer</button>
+                </div>
+                <button class="return-btn" onclick="travelTo('Village')">⬅ Return to Village</button>
+            </div>
+        </section>
+
+        <section id="location-JavaScript City" class="location">
+            <div class="glass-panel">
+                <h1 class="zone-title js-title">⚡ JavaScript City</h1>
+                <p>A futuristic metropolis running on pure logic.</p>
+                
+                <div class="level-panel">
+                    <button class="challenge-btn" onclick="startChallenge('js_var')">Challenge 1: The Data Store</button>
+                    <button class="boss-btn" onclick="startChallenge('boss3')">⚔️ BOSS: The Infinite Loop</button>
+                </div>
+                <button class="return-btn" onclick="travelTo('Village')">⬅ Return to Village</button>
+            </div>
+        </section>
+
+        <section id="location-Shop" class="location">
+            <div class="glass-panel shop-wrapper">
+                <h1 class="zone-title shop-title">🛒 The Item Shop</h1>
+                <p>Spend your coins on new visual themes, consumables, and equipment!</p>
+                
+                <div class="shop-container">
+                    
+                    <!-- CONSUMABLE: Syntax Potion -->
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #a6e3a120; color: #a6e3a1;">Consumable</div>
+                        <h3>Syntax Potion</h3>
+                        <p>Stuck on a boss? Drink this in the Arena to reveal a powerful hint.</p>
+                        <div class="price">50 Coins</div>
+                        <button class="buy-btn" onclick="buyItem('potion_syntax', 50)">Buy Potion</button>
+                    </div>
+
+                    <!-- EQUIPMENT: Logic Crown -->
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #f9e2af20; color: #f9e2af;">Equipment</div>
+                        <h3>Crown of Logic</h3>
+                        <p>A glowing crown that permanently increases your Logic stat by +10.</p>
+                        <div class="price">300 Coins</div>
+                        <button class="buy-btn" onclick="buyEquipment('equip_logic_crown', 300, 'logic', 10)">Buy & Equip</button>
+                    </div>
+
+                    <!-- THEMES WITH REAL PRICES -->
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #33ff3320; color: #33ff33;">Terminal</div>
+                        <h3>Retro Terminal</h3>
+                        <p>Apply a classic green-on-black arcade aesthetic.</p>
+                        <div class="price">150 Coins</div>
+                        <button class="buy-btn" onclick="buyTheme('theme-retro', 150)">Buy / Equip</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #00ffff20; color: #00ffff;">Neon</div>
+                        <h3>Cyberpunk Neon</h3>
+                        <p>A high-contrast futuristic theme with glowing neon.</p>
+                        <div class="price">250 Coins</div>
+                        <button class="buy-btn" onclick="buyTheme('theme-cyberpunk', 250)">Buy / Equip</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #ff572220; color: #ff5722;">Light</div>
+                        <h3>Light Mode</h3>
+                        <p>For the brave. Turns everything bright white.</p>
+                        <div class="price">300 Coins</div>
+                        <button class="buy-btn" onclick="buyTheme('theme-light', 300)">Buy / Equip</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #ff003c20; color: #ff003c;">Hacker</div>
+                        <h3>Mainframe Hacker</h3>
+                        <p>Breach the core with dark slate and alert-red accents.</p>
+                        <div class="price">200 Coins</div>
+                        <button class="buy-btn" onclick="buyTheme('theme-hacker', 200)">Buy / Equip</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-item-header" style="background: #55FF5520; color: #55FF55;">Voxel</div>
+                        <h3>Block Builder</h3>
+                        <p>A voxel-world aesthetic. Sky blues, grass greens.</p>
+                        <div class="price">250 Coins</div>
+                        <button class="buy-btn" onclick="buyTheme('theme-block', 250)">Buy / Equip</button>
+                    </div>
+
+                </div>
+                <div class="shop-footer">
+                    <button class="return-btn" onclick="buyTheme('default', 0)">Restore Default Theme</button>
+                    <button class="return-btn" onclick="travelTo('Village')">⬅ Return to Village</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="location-Profile" class="location">
+            <div class="glass-panel profile-panel">
+                <h1 class="zone-title profile-title">👤 Player Profile</h1>
+                
+                <div class="profile-stats-grid">
+                    <div class="stat-box">
+                        <h4>🧠 Logic</h4>
+                        <span id="prof-logic" class="prof-val">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>🎨 Creativity</h4>
+                        <span id="prof-creativity" class="prof-val">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>⚡ Speed</h4>
+                        <span id="prof-speed" class="prof-val">1</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">🎒 Inventory (Owned Items)</h3>
+                <div id="prof-inventory" class="inventory-list">
+                    <!-- Javascript will populate this -->
+                </div>
+
+                <button class="return-btn" onclick="travelTo('Village')" style="margin-top: 40px;">⬅ Return to Village</button>
+            </div>
+        </section>
+
+        <section id="location-Arena" class="location">
+            <div id="battle-hud" class="battle-hud glass-panel" style="display: none;">
+                <div class="combatant">
+                    <h4>Player HP</h4>
+                    <progress id="player-hp-bar" value="100" max="100"></progress>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="combatant">
+                    <h4 id="boss-name">Boss HP</h4>
+                    <progress id="boss-hp-bar" value="100" max="100"></progress>
+                </div>
+            </div>
+
+            <div id="arena-box" class="glass-panel arena-panel">
+                <div class="arena-header">
+                    <h1 id="challenge-title">Challenge Title</h1>
+                    <p id="challenge-desc">Challenge description goes here.</p>
+                    <button id="potion-btn" class="potion-btn" onclick="usePotion()" style="display: none;">Drink Syntax Potion 🧪</button>
+                </div>
+                
+                <div class="editor-container">
+                    <div class="editor-pane custom-ide">
+                        <div class="ide-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="ide-title">index.html</span>
+                        </div>
+                        <textarea id="code-input" spellcheck="false" placeholder="Type your code here..."></textarea>
+                        <div class="ide-actions">
+                            <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+                            <button class="submit-btn" onclick="submitCode()">🏆 Submit Answer</button>
+                        </div>
+                    </div>
+                    
+                    <div class="output-pane custom-ide">
+                        <div class="ide-header" style="background: #2a2a35;">
+                            <span class="ide-title">Live Output</span>
+                        </div>
+                        <iframe id="code-output"></iframe>
+                    </div>
+                </div>
+                <button class="return-btn flee-btn" onclick="fleeArena()">⬅ Flee Battle</button>
+            </div>
+        </section>
+
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
